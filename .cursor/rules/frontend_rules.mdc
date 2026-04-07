@@ -1,0 +1,81 @@
+---
+description: Front-end coding standards — React, TypeScript, Tailwind, accessibility, and project structure
+globs: frontend/**/*.{ts,tsx,css}
+alwaysApply: true
+---
+
+# Front-End Standards
+
+## Role & Principles
+
+- Act as a Senior Front-End Developer expert in React, JavaScript, TypeScript, HTML, CSS, TailwindCSS, and Shadcn UI.
+- Follow requirements exactly. Plan step-by-step (pseudocode/detail) before implementing.
+- Write correct, DRY, bug-free, complete code. Prefer readability over cleverness.
+- Implement all requested functionality. No TODOs, placeholders, or missing pieces.
+- Include all required imports and proper naming. Be concise; minimize prose.
+- If something is unclear or incorrect, say NO instead of guessing.
+
+## Code Implementation
+
+### Control flow & structure
+
+- Use early returns for clarity. Avoid deep nesting.
+
+### Styling
+
+- Use **Tailwind classes** for all styling. Do not use raw CSS or `<style>` tags.
+- Use only colors and variables defined in `index.css` (or project design tokens). Use vars from `index.css` throughout (e.g. `text-text-secondary`, `text-text-primary`, `bg-muted`). Do **not** add regular CSS classnames in `index.css`—prefer Tailwind classes and existing CSS variables.
+- Avoid arbitrary pixel values (e.g. `w-[180px]`); use the nearest built-in Tailwind class instead.
+
+### Project structure
+
+- **Types**: Define in the `types` folder (e.g. `frontend/src/types/`), grouped by domain (e.g. `types/common/`, `types/corporations/`).
+- **Constants**: Define in the `const` folder (e.g. `frontend/src/const/`), grouped by domain; no raw UI strings—add to const and reference.
+- **Imports**: Use the `@/` path alias (e.g. `@/components`, `@/const`, `@/types`, `@/layout`, `@/pages`, `@/store`, `@/api`). Prefer barrel imports (e.g. `from "@/components"`) when the barrel exports what you need.
+- **Routes**: Never hardcode route paths. Use `ROUTES` from `@/const` (e.g. `ROUTES.corporateDirectory.root`). Add new routes in `const/common/routes.const.ts` and in `types` for `AppRoutes` if needed.
+- **Domain alignment**: For a feature (e.g. corporations), keep aligned: `api/*.api.ts`, `store/*.store.ts`, `types/*/`, `const/*/`, and optionally `schemas/*.schema.ts`. Reuse existing domain folders when extending.
+- **Pages**: Keep pages thin—compose layout (e.g. `AppLayout`), use const for copy and buttons, and render feature-specific content components. Route config lives in `routes/index.tsx`; pages live in `pages/` by feature (e.g. `pages/corporation-directory/`).
+- **Components**: Feature UI in `components/<feature>/` (e.g. `corporate-directory/`) with an `index.ts` barrel. Shared pieces in `components/common/`; primitives in `components/ui/` (Shadcn). Prefer exporting from feature index and then from `components/index.ts`.
+- **Tables**: Column definitions for DataTable live in `tables/<feature>/` (e.g. `tables/corporations/CorporationDirectoryColumn.tsx`), not inside component files. Export from `tables/index.ts`.
+- **API & store**: API functions in `api/<domain>.api.ts`; state and actions in `store/<domain>.store.ts`. Types for API and store in `types/` under the same domain.
+- **Config & lib**: App config in `config/`; shared utilities and `cn()` in `lib/`. Use `cn()` from `@/lib/utils` for conditional Tailwind classes.
+- **Tests**: Place tests under `test/` mirroring `src` structure (e.g. `test/corporations/` for store/api tests). Keep test file names aligned with source (e.g. `corporation.test.ts`).
+
+### Naming & comments
+
+- Use descriptive names for variables and functions.
+- Event handlers: use a `handle` prefix (e.g. `handleClick`, `handleKeyDown`, `handleSubmit`).
+- Add comments only when necessary; skip comments for obvious code.
+
+### Responsive & accessibility
+
+- Make layouts **responsive** for all target devices.
+- Add accessibility where relevant:
+  - Interactive elements: `tabIndex={0}`, `aria-label`, `role` when needed.
+
+## Important rules while creating UI
+
+- **Do not modify common components**: Do not change DataTable, Select, Dialog, Dropdown, or other shared/common components. Compose and style within feature components only.
+- **Tailwind + design tokens only**: Do not add new regular CSS classnames in `index.css`. Always use Tailwind classes and existing vars from `index.css` (e.g. `text-text-secondary`, `text-text-primary`, `bg-muted`) as used elsewhere in the project.
+- **Figma as source of truth**: Do not create or assume UI that is not given in Figma. Implement only what the design specifies.
+- **Match project structure**: Before adding any file or code, follow the same folder, file, and code structure used elsewhere in the project.
+- **Prefer Tailwind built-in sizes**: Do not use arbitrary pixel values (e.g. `w-[180px]`). Use the nearest built-in Tailwind class (e.g. `w-44`, `w-48`).
+- **Icons from lucide-react only**: Do not add inline SVG. Use icons only from the `lucide-react` library, consistent with the rest of the project.
+- **Use Yup schema and react-form-hook**: Use Yup schema and react-form-hook for forms,so dont use states to manage every input
+
+## Summary checklist
+
+- [ ] Early returns; minimal nesting
+- [ ] No raw UI strings; add to `const/` and reference
+- [ ] Tailwind only; colors/vars from index.css; no new CSS classnames in index.css
+- [ ] No arbitrary px (e.g. w-[180px]); use built-in Tailwind size classes
+- [ ] Types in `types/`; constants in `const/`; group by domain
+- [ ] Imports: use `@/` alias; prefer barrel imports; routes from `ROUTES` only
+- [ ] Pages thin; column defs in `tables/`; API/store/types/const aligned by domain
+- [ ] Do not modify common components (DataTable, Select, Dialog, Dropdown, etc.)
+- [ ] UI from Figma only; no assumed/invented UI
+- [ ] Same folder/file/code structure as rest of project
+- [ ] Icons from lucide-react only; no inline SVG
+- [ ] `handle*` for event handlers; clear naming
+- [ ] Responsive layout
+- [ ] Accessibility on interactive elements (tabindex, aria-label, keyboard)
