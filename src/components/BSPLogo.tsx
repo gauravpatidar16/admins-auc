@@ -18,8 +18,10 @@ const logoConfig = {
 export function BSPLogo({ className, variant = "auth" }: BSPLogoProps) {
 	const { theme } = useTheme();
 	const config = logoConfig[variant];
+	const assetBase = import.meta.env.BASE_URL ?? "/";
 
-	const logoSrc = theme === "dark" ? "/BSPDark.svg" : "/BSP.svg";
+	const logoSrc =
+		theme === "dark" ? `${assetBase}BSPDark.svg` : `${assetBase}BSP.svg`;
 
 	return (
 		<div className={`flex items-center shrink-0 ${className ?? ""}`}>
