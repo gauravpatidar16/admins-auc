@@ -1,10 +1,8 @@
-node_modules
+node_modules/
+build/
+dist/
+coverage/
 .DS_Store
-.env
-dist
-build
-out
-.env.local
-.env.*.local
 *.log
-.cache
+.env*
+!.env.example

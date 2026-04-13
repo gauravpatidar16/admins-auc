@@ -1,25 +1,14 @@
-import { Route, Routes } from "react-router-dom";
-import { AuthProvider } from "@/components/common";
-import { routes } from "@/routes";
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
-export function App() {
-	return (
-		<AuthProvider>
-			<Routes>
-				{routes.map((route) => (
-					<Route key={route.path} path={route.path} element={route.element}>
-						{route.children?.map((child) => (
-							<Route
-								key={child.path}
-								path={child.path}
-								element={child.element}
-							/>
-						))}
-					</Route>
-				))}
-			</Routes>
-		</AuthProvider>
-	);
+import TransactionHistory from './components/TransactionHistory';
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <TransactionHistory />
+    </div>
+  );
 }
-
-export default App;
